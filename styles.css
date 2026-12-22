@@ -83,7 +83,7 @@ h3{font-size:18px;line-height:1.28}
 .sec>h2+*{margin-top:40px}
 
 /* ---------- Home ---------- */
-.hero{display:flex;flex-direction:column;align-items:center;gap:40px;padding:160px 0 104px;text-align:center}
+.hero{display:flex;flex-direction:column;align-items:center;gap:40px;padding:160px 0 104px;border-bottom:1px solid var(--ink-10);text-align:center}
 .hero .lead{margin-top:10px}
 .hero-text{width:100%}
 .explore{display:flex;align-items:center;justify-content:space-between;width:240px;margin:24px auto 0;padding:14px 16px;background:var(--ink-05);font-size:14px;font-weight:500;transition:background .2s}
@@ -170,8 +170,8 @@ footer a:hover{color:var(--ink)}
 .item p{margin:8px 0 24px;color:var(--ink-60)}
 .item .shot+.shot{margin-top:16px}
 .case .tags{margin:16px 0}
-.case .sec>p+.shot{margin-top:16px}
-.case .shot+.shot{margin-top:16px}
+.case .sec>p+.shot,.case .sec>h3+.shot{margin-top:16px}
+.case .sec>h2+.others{margin-top:32px}
 blockquote{font:400 24px/1.28 var(--display)}
 .case .others{margin-top:32px;display:flex;flex-direction:column;gap:48px}
 .others a{display:flex;align-items:center;gap:20px}
