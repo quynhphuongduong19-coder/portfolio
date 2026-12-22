@@ -1,19 +1,3 @@
-/* Điền link thật vào đây. Nút nào chưa có link sẽ tự ẩn trên website. */
-const LINKS = {
-  "cert-psychology": "",     // Uxcel – User Psychology
-  "cert-mobile": "",         // Uxcel – Mobile Design
-  "cert-foundations": ""     // Uxcel – UX Design Foundations
-};
-
-document.querySelectorAll("[data-link]").forEach((a) => {
-  const url = LINKS[a.dataset.link];
-  if (!url) return;
-  a.href = url;
-  a.target = "_blank";
-  a.rel = "noopener";
-  a.hidden = false;
-});
-
 /* Mobile menu */
 const menu = document.querySelector(".menu");
 const toggle = document.querySelector(".menu-toggle");
