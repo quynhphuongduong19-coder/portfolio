@@ -1,7 +1,7 @@
 /* Điền link thật vào đây. Nút nào chưa có link sẽ tự ẩn trên website. */
 const LINKS = {
   "upstock-live": "",        // nút "Live Website" – trang Upstock
-  "up-securities-live": "",  // nút "Live Website" – trang UP Securities
+  "up-securities-live": "https://trade.upstock.com.vn/#/home",  // nút "Live Website" – trang UP Securities
   "cert-psychology": "",     // Uxcel – User Psychology
   "cert-mobile": "",         // Uxcel – Mobile Design
   "cert-foundations": ""     // Uxcel – UX Design Foundations

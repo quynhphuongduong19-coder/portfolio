@@ -90,9 +90,6 @@ h3{font-size:18px;line-height:1.28}
 .explore:hover{background:var(--ink-10)}
 .explore>img{transition:transform .2s}
 .explore:hover>img,.more:hover img{transform:translateX(3px)}
-.explore span{display:flex;align-items:center}
-.explore span img{width:24px;height:24px;margin-right:-10px;border:1px solid var(--bg);border-radius:50%}
-.explore span img:nth-of-type(3){margin-right:12px}
 
 #about>h2+*{margin-top:16px}
 #about>p{max-width:550px;color:var(--ink-60)}
