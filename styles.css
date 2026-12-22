@@ -124,6 +124,7 @@ h3{font-size:18px;line-height:1.28}
 .schools img{height:40px;width:auto}
 .edu{display:flex;gap:24px;margin-top:32px}
 .edu>div{flex:1}
+@media screen{.edu .desc{max-width:360px}}
 .rows{display:flex;flex-direction:column;gap:24px}
 .rows li{display:flex;gap:16px}
 .rows li>img{flex:none;width:40px;height:40px;margin-top:2px}
