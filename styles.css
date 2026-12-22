@@ -53,7 +53,9 @@ h3{font-size:18px;line-height:1.28}
 /* ---------- Menu ---------- */
 .menu{position:fixed;z-index:10;top:0;right:0;left:var(--side-w);padding:16px 64px;background:var(--bg)}
 .menu-inner{display:flex;align-items:center;gap:20px;max-width:640px;margin:0 auto}
-.logo{flex:none;padding:2px}
+.logo{flex:none;display:block;padding:5px}
+.logo img{transition:transform .2s}
+.logo:hover img{transform:scale(.923)}
 .menu nav{flex:1;display:flex;align-items:center;justify-content:space-between}
 .menu nav div{display:flex;align-items:center;gap:16px}
 .menu nav a:not(.btn){padding:4px 0;font-size:14px;font-weight:500;color:var(--ink-60);transition:color .2s}
