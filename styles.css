@@ -229,7 +229,7 @@ blockquote{font:400 24px/1.28 var(--display)}
 
 /* ---------- Print: the home page prints as a CV ---------- */
 @media print{
-  @page{size:A4;margin:14mm 16mm}
+  @page{size:A4;margin:13mm 16mm}
   :root{--bg:#fff;--sec:20px;--h2:22px}
   body{font-size:13px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .menu,.skip,.side-actions,.hero,.wave,footer,.src{display:none!important}
@@ -244,8 +244,28 @@ blockquote{font:400 24px/1.28 var(--display)}
   .content,.tags{max-width:none}
   .sec{border-bottom:0;border-top:1px solid var(--ink-10);margin-top:16px;padding:16px 0 0}
   .sec>h2+*{margin-top:14px}
-  .xp,.rows,.roles{gap:18px}
-  .group{margin-top:14px}
+  p,#about>p,.role>div{max-width:none;text-wrap:wrap}
+  h3{font-size:15px}
+  .small,.desc,.bullets,.role time,.date,.tags li{font-size:12px}
+  .bullets li::before{top:7px}
+  .tags li{padding:4px 8px}
+  .group .tags,.tools{margin-top:8px}
+  #skills>h2+.group{margin-top:12px}
+  .mark,.rows li>img{width:34px;height:34px}
+  .mark img{max-width:34px;max-height:34px}
+  .mark img[width="34"]{width:28px;height:auto}
+  .xp>li:not(:last-child)::before{left:17px;top:46px;bottom:-8px}
+  .role{position:relative}
+  .role time{position:absolute;right:0;top:0}
+  .edu{margin-top:16px}
+  .xp,.roles{gap:14px}
+  .desc{margin-top:6px}
+  .bullets{margin-top:6px}
+  .group{margin-top:12px}
+  /* trang 1: giới thiệu + kinh nghiệm; trang 2: phần còn lại */
+  #education{break-before:page;border-top:0;margin-top:0;padding-top:0}
+  #certifications .rows{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  #languages .rows{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .role,.rows li,.edu,.group,.contact{break-inside:avoid}
   h2{break-after:avoid}
   .contact{padding:16px 0 0;margin-top:16px;border-top:1px solid var(--ink-10)}
