@@ -173,6 +173,7 @@ footer a:hover{color:var(--ink)}
 .case .bullets{gap:4px;margin-top:16px}
 .item+.item{margin-top:40px}
 .item p{margin:8px 0 24px;color:var(--ink-60)}
+.item p:last-child{margin-bottom:0;padding-bottom:16px}
 .item .shot+.shot{margin-top:16px}
 .case .tags{margin:16px 0}
 .case .sec>p+.shot,.case .sec>h3+.shot{margin-top:16px}
@@ -193,7 +194,7 @@ footer a:hover{color:var(--ink)}
 .type dd:first-of-type{line-height:48px}
 .type .up{color:#00bf54}
 .type .tri::before{content:"";display:inline-block;margin:0 5px 3px 3px;border:4px solid transparent;border-top:0;border-bottom:5px solid}
-blockquote{font:400 24px/1.28 var(--display)}
+blockquote{font:400 24px/1.28 var(--display);letter-spacing:-.02em}
 .case .others{margin-top:32px;display:flex;flex-direction:column;gap:48px}
 .others a{display:flex;align-items:center;gap:20px}
 .others a>img{width:296px;flex:none}
