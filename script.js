@@ -1,6 +1,6 @@
 /* Điền link thật vào đây. Nút nào chưa có link sẽ tự ẩn trên website. */
 const LINKS = {
-  "upstock-live": "",        // nút "Live Website" – trang Upstock
+  "upstock-live": "https://play.google.com/store/apps/details?id=com.bolt.upstock&pcampaignid=web_share",        // nút "Live Website" – trang Upstock
   "up-securities-live": "https://trade.upstock.com.vn/#/home",  // nút "Live Website" – trang UP Securities
   "cert-psychology": "",     // Uxcel – User Psychology
   "cert-mobile": "",         // Uxcel – Mobile Design
