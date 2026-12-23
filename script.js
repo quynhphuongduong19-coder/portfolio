@@ -17,7 +17,7 @@ if (document.body.classList.contains("home")) {
   const links = [...menu.querySelectorAll('nav a[href^="#"]:not(.btn)')];
   const update = () => {
     let current = null;
-    document.querySelectorAll(".content > section").forEach((s) => {
+    document.querySelectorAll("main > section").forEach((s) => {
       if (s.getBoundingClientRect().top <= 160) current = s.id;
     });
     links.forEach((a) => a.hash === "#" + current
@@ -149,66 +149,17 @@ if (stage) {
   });
 }
 
-/* Home and case pages: contents that follow the reader */
+/* Home and case pages: reading progress under the menu */
 if (document.body.matches(".home, .case")) {
-  const items = [...document.querySelectorAll("main > section")].flatMap((s) => {
-    const h = s.querySelector("h2");
-    if (!h || h.textContent === "More Case Studies" || s.id === "contact") return [];
-    const label = (s.querySelector(".chip") || h).textContent.trim();
-    s.id ||= label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    return [{ s, label }];
-  });
-  const list = () => {
-    const ol = document.createElement("ol");
-    items.forEach(({ s, label }) => {
-      const a = document.createElement("a");
-      a.href = "#" + s.id;
-      a.textContent = label;
-      ol.appendChild(document.createElement("li")).append(a);
-    });
-    return ol;
-  };
-  const toc = document.createElement("nav");
-  toc.className = "toc";
-  toc.setAttribute("aria-label", "On this page");
-  toc.append(list());
-  document.querySelector(".side-info").after(toc);
-
-  const mini = document.createElement("details");
-  mini.className = "toc-mini";
-  const title = document.createElement("summary");
-  mini.append(title, list());
-  document.body.append(mini);
-  mini.addEventListener("toggle", () => {
-    const now = mini.open && mini.querySelector("[aria-current]");
-    if (now) now.closest("ol").scrollTop = now.offsetTop - 80;
-  });
-  mini.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => { mini.open = false; }));
-  document.addEventListener("click", (e) => { if (!mini.contains(e.target)) mini.open = false; });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && mini.open) { mini.open = false; title.focus(); }
-  });
-
+  const parts = [...document.querySelectorAll("main > section")]
+    .filter((s) => s.id !== "contact" && s.querySelector("h2")?.textContent !== "More Case Studies");
+  const last = parts[parts.length - 1];
   const bar = document.createElement("span");
   bar.className = "progress";
   menu.append(bar);
-  const last = items[items.length - 1].s;
-  const links = [toc, mini].map((n) => [...n.querySelectorAll("a")]);
-  let shown = null;
   const read = () => {
     const end = last.getBoundingClientRect().bottom;
-    let now = -1;
-    items.forEach(({ s }, i) => { if (s.getBoundingClientRect().top <= innerHeight * .35) now = i; });
     bar.style.setProperty("--read", clamp(scrollY / Math.max(1, scrollY + end - innerHeight), 0, 1));
-    const on = now >= 0 && end > innerHeight * .35;
-    mini.classList.toggle("on", on);
-    if (!on) mini.open = false;
-    if (now === shown) return;
-    shown = now;
-    title.textContent = items[Math.max(0, now)].label;
-    toc.scrollTop = Math.max(0, now) * 25 - toc.clientHeight / 2 + 12;
-    links.forEach((group) => group.forEach((a, i) => i === now
-      ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
   };
   addEventListener("scroll", read, { passive: true });
   addEventListener("resize", read);
