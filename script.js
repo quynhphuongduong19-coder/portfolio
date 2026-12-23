@@ -262,11 +262,11 @@ document.querySelectorAll('.contact li a[href^="mailto:"]').forEach((a) => {
 
 /* Mouse users get a multiplayer-style cursor with a random name and color */
 if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  const names = ["Future Colleague? 👀", "Unofficial Fan Club Member", "Friendly Neighborhood NPC",
-    "Absolute Position lover", "Detach Instance final boss", "Frame 2147291937", "Chief Pixel Officer",
-    "Senior Intern", "Director of Final_v9", "Chief Overthinking Officer", "Senior Snack Designer",
-    "Full-time Auto Layout", "Part-time human Full-time Agent", "Your Boss is Behind",
-    "Future Collaborator", "Unknown Variable"];
+  const names = ["Future Colleague? 👀", "Unofficial Fan Club Member 📣", "Friendly Neighborhood NPC 🤖",
+    "Absolute Position lover 📌", "Detach Instance final boss ⚔️", "Frame 2147291937 🖼️", "Chief Pixel Officer 🔍",
+    "Senior Intern 🎒", "Director of Final_v9 📁", "Chief Overthinking Officer 🤯", "Senior Snack Designer 🍿",
+    "Full-time Auto Layout 📐", "Part-time human Full-time Agent 🦾", "Your Boss is Behind 🫣",
+    "Future Collaborator 🤝", "Unknown Variable 🤷"];
   const colors = ["#7c3aed", "#1d6fd1", "#d0246c", "#c93a1e", "#0a7d45", "#a85400", "#0b7780", "#4f46d8"];
   /* A new pick on every page, never the same one twice in a row */
   const draw = (list, key) => {
@@ -305,7 +305,7 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
   const tag = document.createElement("span");
   tag.className = "guest-name";
   tag.setAttribute("aria-hidden", "true");
-  tag.textContent = again ? "Oh, It’s You Again" : draw(names, "guest-name");
+  tag.textContent = again ? "Oh, It’s You Again 😏" : draw(names, "guest-name");
   document.body.append(tag);
   addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse") return;
