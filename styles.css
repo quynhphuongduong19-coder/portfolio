@@ -246,9 +246,10 @@ blockquote{font:400 24px/1.28 var(--display);letter-spacing:-.02em}
 .p-orange .bleed{margin:-16px -28px 0}
 .p-yellow .bleed{margin:-11px -28px 0}
 .note{font-size:13px;line-height:20px;text-align:center;color:rgba(26,10,6,.7)}
-.big{display:flex;align-items:flex-end;gap:16px;font-size:24px;line-height:28px}
-.big span{font-size:96px;line-height:1;letter-spacing:-.04em}
-.big em{max-width:400px;font-style:normal}
+.big{display:flex;align-items:center;gap:16px}
+.big>span{font:400 96px/1 var(--display);letter-spacing:-.04em}
+.big p{margin-top:4px;font-size:16px;color:var(--ink-60);text-wrap:balance}
+.big .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .stats li{padding:20px;border-radius:20px;font-size:12px;line-height:16px}
 .stats b{display:block;margin-bottom:2px;font:400 40px/44px var(--display);letter-spacing:-.02em}
@@ -326,11 +327,12 @@ blockquote{font:400 24px/1.28 var(--display);letter-spacing:-.02em}
   .type dl{grid-template-columns:80px 1fr;padding:24px 16px 24px 20px;gap:14px 12px}
   .quest{padding-top:72px}
   .panel{padding:36px 16px}
-  .panel h2:not(.big){font-size:24px}
+  .panel h2{font-size:24px}
   .panel .bleed{width:calc(100% + 32px);margin-left:-16px;margin-right:-16px}
   .panel .round{border-radius:14px}
-  .big{font-size:20px;line-height:24px}
-  .big span{font-size:80px}
+  .big{gap:14px}
+  .big>span{font-size:80px}
+  .big p{margin-top:2px;font-size:13px}
   .stats,.concepts,.traits,.kit{grid-template-columns:1fr}
   .refs,.poses{grid-template-columns:1fr 1fr}
   .logos{gap:8px}
