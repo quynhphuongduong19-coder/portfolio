@@ -268,23 +268,19 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
     "Full-time Auto Layout 🥴", "Part-time human Full-time Agent 🤡", "Your Boss is Behind 😱",
     "Future Collaborator 🤑", "Unknown Variable 👽"];
   const colors = ["#7c3aed", "#1d6fd1", "#d0246c", "#c93a1e", "#0a7d45", "#a85400", "#0b7780", "#4f46d8"];
-  /* A new pick on every page, never the same one twice in a row */
-  const draw = (list, key) => {
-    let last = null;
-    try { last = sessionStorage.getItem(key); } catch {}
+  /* One name and color per visit, kept in the visitor's own browser. A visit ends after 30 quiet minutes. */
+  const greeting = "Oh, It’s You Again 😏";
+  let old = {};
+  try { old = JSON.parse(localStorage.getItem("guest")) || {}; } catch {}
+  const same = Date.now() - old.time < 30 * 60 * 1000;
+  const pick = (list, last) => {
     const rest = list.filter((v) => v !== last);
-    const v = rest[Math.floor(Math.random() * rest.length)];
-    try { sessionStorage.setItem(key, v); } catch {}
-    return v;
+    return rest[Math.floor(Math.random() * rest.length)];
   };
-  /* Back after more than 30 minutes: greet them on the first page. The time stays in their browser. */
-  let again = false;
-  try {
-    const seen = Number(localStorage.getItem("last-visit"));
-    again = seen > 0 && Date.now() - seen > 30 * 60 * 1000;
-    localStorage.setItem("last-visit", Date.now());
-  } catch {}
-  const color = draw(colors, "guest-color");
+  const color = same && colors.includes(old.color) ? old.color : pick(colors, old.color);
+  const name = same && [...names, greeting].includes(old.name) ? old.name
+    : old.time && !same ? greeting : pick(names, old.name);
+  try { localStorage.setItem("guest", JSON.stringify({ name, color, time: Date.now() })); } catch {}
   const arrow = (scale) => {
     const cv = document.createElement("canvas");
     cv.width = cv.height = 24 * scale;
@@ -305,7 +301,7 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
   const tag = document.createElement("span");
   tag.className = "guest-name";
   tag.setAttribute("aria-hidden", "true");
-  tag.textContent = again ? "Oh, It’s You Again 😏" : draw(names, "guest-name");
+  tag.textContent = name;
   document.body.append(tag);
   addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse") return;
