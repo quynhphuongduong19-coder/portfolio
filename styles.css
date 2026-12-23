@@ -424,6 +424,11 @@ html:has(.viewer[open]){overflow:hidden}
 .toast{position:fixed;z-index:12;left:50%;bottom:24px;padding:10px 16px;background:var(--ink);color:var(--bg);font-size:14px;transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* Visitor cursor */
+html.guest,html.guest a,html.guest button{cursor:var(--cursor)}
+.guest-name{position:fixed;z-index:30;left:0;top:0;padding:4px 9px;border-radius:2px 10px 10px 10px;background:var(--guest);color:#fff;font:500 12px/16px var(--body);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}
+.guest-name.on{opacity:1}
+
 /* Page transitions: the cover grows into the case header */
 @view-transition{navigation:auto}
 .menu{view-transition-name:menu}
@@ -445,7 +450,7 @@ img[src*="cover-mobigames"]{view-transition-name:cover-mobigames}
   @page{size:A4;margin:13mm 16mm}
   :root{--bg:#fff;--sec:20px;--h2:24px}
   body{font-size:13px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .menu,.skip,.side-actions,.toast,.hero,#about,.contact,.wave,footer,.src{display:none!important}
+  .menu,.skip,.side-actions,.toast,.guest-name,.hero,#about,.contact,.wave,footer,.src{display:none!important}
   .side{position:static;width:auto;display:block;padding:0;background:none;border:0;overflow:visible}
   .side>*{max-width:none}
   .side-card{flex-direction:row;align-items:center;gap:24px;border:0;padding:0}
