@@ -121,6 +121,10 @@ h3{font-size:18px;line-height:1.28}
 .bullets{display:flex;flex-direction:column;gap:1px;margin-top:10px;font-size:14px;color:var(--ink-60)}
 .bullets li{position:relative;padding-left:12px}
 .bullets li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;background:var(--ink-60)}
+.role h4{margin:16px 0 0;font-size:14px;font-weight:500}
+.projects{margin-top:6px}
+.projects a{color:var(--accent)}
+.projects a:hover{text-decoration:underline}
 
 .schools{display:flex;gap:19px}
 .schools img{height:40px;width:auto}
@@ -378,7 +382,24 @@ blockquote{font:400 24px/1.28 var(--display);letter-spacing:-.02em}
   .xp,.roles{gap:28px}
   .desc{margin-top:8px}
   .bullets{margin-top:8px;gap:3px}
+  .role h4{margin-top:10px;font-size:13.5px}
+  .projects{margin-top:4px}
   .group{margin-top:20px}
+  /* trang 1 vừa một trang A4 */
+  .side-card>img{width:92px;height:92px}
+  .side-name{font-size:28px}
+  .side-bio{margin-top:6px}
+  .side-info{margin-top:14px;padding:9px 0}
+  #experience{margin-top:18px;padding-top:0}
+  #experience .xp{margin-top:14px}
+  #experience .xp,#experience .roles{gap:18px}
+  #experience .desc,#experience .bullets,#experience h4{font-size:12.5px}
+  #experience .bullets li::before{top:6px}
+  #experience .desc{margin-top:6px}
+  #experience .bullets{margin-top:6px;gap:1px}
+  #experience .role h4{margin-top:8px}
+  #experience .projects{margin-top:3px}
+  #experience .xp>li:not(:last-child)::before{bottom:-12px}
   /* trang 1: thông tin cá nhân + kinh nghiệm; trang 2: phần còn lại */
   #education{break-before:page;border-top:0;margin-top:0;padding-top:0}
   #certifications .rows{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;gap:12px}
