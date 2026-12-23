@@ -149,8 +149,8 @@ if (stage) {
   });
 }
 
-/* Case pages: contents that follow the reader */
-if (document.body.classList.contains("case")) {
+/* Home and case pages: contents that follow the reader */
+if (document.body.matches(".home, .case")) {
   const items = [...document.querySelectorAll("main > section")].flatMap((s) => {
     const h = s.querySelector("h2");
     if (!h || h.textContent === "More Case Studies" || s.id === "contact") return [];
@@ -206,6 +206,7 @@ if (document.body.classList.contains("case")) {
     if (now === shown) return;
     shown = now;
     title.textContent = items[Math.max(0, now)].label;
+    toc.scrollTop = Math.max(0, now) * 25 - toc.clientHeight / 2 + 12;
     links.forEach((group) => group.forEach((a, i) => i === now
       ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
   };
