@@ -259,3 +259,57 @@ document.querySelectorAll('.contact li a[href^="mailto:"]').forEach((a) => {
     timer = setTimeout(() => { btn.classList.remove("copied"); toast.classList.remove("on"); }, 2000);
   });
 });
+
+/* Mouse users get a multiplayer-style cursor with a random name and color */
+if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const names = ["Anonymous Capybara", "Pixel-Perfect Penguin", "Overthinking Otter", "Caffeinated Koala",
+    "Misaligned Llama", "Auto Layout Alpaca", "Detached Hamster", "Deadline Duck", "Final_v7 Fox",
+    "Untitled Unicorn", "Half-Awake Panda", "Bullish Bear", "Curious Quokka", "Polite Raccoon",
+    "Low-Fi Sloth", "Hover State Hedgehog", "Feedback Ferret", "Just Browsing Beaver",
+    "Snap-to-Grid Seal", "Slightly Lost Lobster", "Unsaved Walrus", "Tiny Budget Tiger"];
+  const colors = ["#7c3aed", "#1d6fd1", "#d0246c", "#c93a1e", "#0a7d45", "#a85400", "#0b7780", "#4f46d8"];
+  /* A new pick on every page, never the same one twice in a row */
+  const draw = (list, key) => {
+    let last = null;
+    try { last = sessionStorage.getItem(key); } catch {}
+    const rest = list.filter((v) => v !== last);
+    const v = rest[Math.floor(Math.random() * rest.length)];
+    try { sessionStorage.setItem(key, v); } catch {}
+    return v;
+  };
+  const color = draw(colors, "guest-color");
+  const arrow = (scale) => {
+    const cv = document.createElement("canvas");
+    cv.width = cv.height = 24 * scale;
+    const g = cv.getContext("2d");
+    g.scale(scale, scale);
+    const p = new Path2D("M2.5 2.5L20 9.2L12.4 12.4L9.2 20Z");
+    g.lineJoin = "round";
+    g.strokeStyle = "#fff"; g.lineWidth = 4; g.stroke(p);
+    g.strokeStyle = g.fillStyle = color; g.lineWidth = 1.5; g.stroke(p); g.fill(p);
+    return `url("${cv.toDataURL()}")`;
+  };
+  const sharp = `image-set(${arrow(1)} 1x, ${arrow(2)} 2x) 2 2, auto`;
+  const root = document.documentElement;
+  root.style.setProperty("--cursor", CSS.supports("cursor", sharp) ? sharp : `${arrow(1)} 2 2, auto`);
+  root.style.setProperty("--guest", color);
+  root.classList.add("guest");
+
+  const tag = document.createElement("span");
+  tag.className = "guest-name";
+  tag.setAttribute("aria-hidden", "true");
+  tag.textContent = draw(names, "guest-name");
+  document.body.append(tag);
+  addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    /* An open image viewer sits above the page, so the name moves into it */
+    const host = document.querySelector("dialog[open]") || document.body;
+    if (tag.parentNode !== host) host.append(tag);
+    const w = tag.offsetWidth, h = tag.offsetHeight;
+    const x = e.clientX + 16 + w > root.clientWidth ? e.clientX - w - 6 : e.clientX + 16;
+    const y = e.clientY + 18 + h > innerHeight ? e.clientY - h - 6 : e.clientY + 18;
+    tag.style.transform = `translate(${x}px, ${y}px)`;
+    tag.classList.add("on");
+  }, { passive: true });
+  root.addEventListener("pointerleave", () => tag.classList.remove("on"));
+}
