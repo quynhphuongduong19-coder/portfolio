@@ -151,6 +151,8 @@ footer a:hover{color:var(--ink)}
 /* ---------- My Work ---------- */
 .page-head{padding:160px 0 var(--sec);border-bottom:1px solid var(--ink-10)}
 .page-head .lead{margin-top:12px}
+.quest{padding:96px 0 0}
+.quest p{margin-top:8px}
 .card{display:flex;flex-direction:column;gap:20px}
 .card>a img,.shot{width:100%;height:auto}
 .card h2{margin:12px 0}
@@ -201,6 +203,79 @@ blockquote{font:400 24px/1.28 var(--display);letter-spacing:-.02em}
 .others h3{font-size:24px;margin-bottom:12px}
 .others a:hover .more img{transform:translateX(3px)}
 
+/* ---------- Case study: colored panels (MobiGames) ---------- */
+.panel{display:flex;flex-direction:column;gap:20px;margin:24px 0;padding:44px 28px;letter-spacing:0;--pick:#ff750a;--soft:rgba(26,10,6,.75);--chip:var(--ink-05)}
+.panel.on-dark{--pick:#fff;--soft:rgba(255,255,255,.75);--chip:rgba(255,255,255,.18)}
+.on-dark .panel-head{color:#fff}
+.p-white{background:#fff;box-shadow:inset 0 0 0 1px rgba(26,10,6,.08)}
+.p-mood{background:#f3e8ff}
+.p-pink{background-color:#fc5ca9;--line:rgba(255,255,255,.14)}
+.p-cream{background:#fbffd6}
+.p-black{background-color:#0a0a0a;--line:rgba(255,255,255,.1)}
+.p-black.panel{--pick:#ebff00}
+.p-peach{background-color:#fff1e5;--line:rgba(255,255,255,.25)}
+.p-peach.panel,.p-yellow.panel{--pick:#0a0a0a}
+.p-cyan{background:#25e2fa}
+.p-orange{background-color:#ff750a;--line:rgba(255,255,255,.16)}
+.p-yellow{background:#ebff00}
+.lines{background-image:linear-gradient(90deg,var(--line) .5px,transparent .5px);background-size:6.25% 100%;background-position:3.3333% 0}
+@media (max-resolution:1.4dppx){.lines{background-image:linear-gradient(90deg,color-mix(in srgb,var(--line) 50%,transparent) 1px,transparent 1px)}}
+.panel-head{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.panel-head>p:not(.chip){font-size:14px;line-height:21px;color:var(--soft)}
+.chip{display:inline-flex;align-self:center;align-items:center;gap:6px;height:26px;padding:0 10px 0 8px;border-radius:4px;background:var(--chip);font-size:12px;font-weight:500}
+.p-white .chip{align-self:flex-start}
+.chip::before{content:"";width:8px;height:8px;border:.5px solid rgba(26,10,6,.3);border-radius:50%;background:#ebff00}
+.pick{position:relative;display:inline-block;padding:2px 7px 4px;white-space:nowrap;
+  background:linear-gradient(var(--pick),var(--pick)) 0 0/100% 1px no-repeat,linear-gradient(var(--pick),var(--pick)) 0 100%/100% 1px no-repeat,linear-gradient(var(--pick),var(--pick)) 0 0/1px 100% no-repeat,linear-gradient(var(--pick),var(--pick)) 100% 0/1px 100% no-repeat}
+.pick::before,.pick::after,.pick i::before,.pick i::after{content:"";position:absolute;width:4px;height:4px;border:.75px solid var(--pick);background:#fff}
+.pick::before{left:-2px;top:-2px}
+.pick::after{right:-2px;top:-2px}
+.pick i::before{left:-2px;bottom:-2px}
+.pick i::after{right:-2px;bottom:-2px}
+.pick i+i{position:absolute;right:-12px;bottom:-14px;width:10px;height:12px;background:url(assets/icons/cursor.svg)}
+.pick i+i::before,.pick i+i::after{content:none}
+.panel h3{font-size:22px}
+.panel img{max-width:100%;height:auto}
+.panel .round{border-radius:20px}
+.panel .bleed{width:calc(100% + 56px);max-width:none;margin:-4px -28px -5px}
+.panel.flush{padding-bottom:0}
+.p-orange .bleed{margin:-16px -28px 0}
+.p-yellow .bleed{margin:-11px -28px 0}
+.note{font-size:13px;line-height:20px;text-align:center;color:rgba(26,10,6,.7)}
+.big{display:flex;align-items:flex-end;gap:16px;font-size:24px;line-height:28px}
+.big span{font-size:96px;line-height:1;letter-spacing:-.04em}
+.big em{max-width:400px;font-style:normal}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stats li{padding:20px;border-radius:20px;font-size:12px;line-height:16px}
+.stats b{display:block;margin-bottom:2px;font:400 40px/44px var(--display);letter-spacing:-.02em}
+.refs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;font-size:11px;font-weight:500;line-height:14px;color:rgba(26,10,6,.6)}
+.refs img{width:100%;margin-bottom:6px;border-radius:10px}
+.concepts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.concepts img{width:100%;border-radius:16px}
+.concepts h3{margin:10px 0;font:600 14px/18px var(--body)}
+.concepts p,.traits p{font-size:13px;line-height:19px;color:rgba(26,10,6,.65)}
+.traits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.traits li,.poses li{border:2px solid #0a0a0a;border-radius:20px;background:#fff;box-shadow:4px 4px 0 #0a0a0a}
+.traits li{padding:20px}
+.traits h3{margin:10px 0}
+.logos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.principles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.principles li{padding:16px;border-radius:16px}
+.principles h3{font-size:20px}
+.principles p{margin-top:6px;font-size:13px;line-height:18px;color:var(--ink);opacity:.75}
+.poses{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 18px}
+.poses li{display:grid;place-items:center;height:148px}
+.kit{display:grid;grid-template-columns:200fr 372fr;gap:12px}
+.kit-2{grid-template-columns:298fr 274fr}
+.kit>div{padding:20px;border-radius:20px;background:#fff}
+.kit>.round{width:100%;height:100%;object-fit:cover}
+.kit p{font-size:12px;line-height:16px;color:rgba(26,10,6,.6)}
+.panel .tag{display:inline-block;padding:4px 10px;border:1px dashed #ff750a;border-radius:99px;font:500 12px/16px var(--body);color:#ff750a}
+.kit-type{margin:4px 0 0 -2px}
+.kit-btn{margin:8px 0 12px -2px}
+.colors{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.colors li{padding:10px 14px;border-radius:12px;font-size:12px;font-weight:600;line-height:16px}
+
 /* ---------- Tablet: profile moves above the content ---------- */
 @media (max-width:1099px){
   .menu{left:0}
@@ -245,6 +320,17 @@ blockquote{font:400 24px/1.28 var(--display);letter-spacing:-.02em}
   .swatches{grid-template-columns:1fr 1fr;gap:16px}
   .type{grid-template-columns:1fr;gap:16px}
   .type dl{grid-template-columns:80px 1fr;padding:24px 16px 24px 20px;gap:14px 12px}
+  .quest{padding-top:72px}
+  .panel{padding:36px 16px}
+  .panel h2:not(.big){font-size:24px}
+  .panel .bleed{width:calc(100% + 32px);margin-left:-16px;margin-right:-16px}
+  .panel .round{border-radius:14px}
+  .big{font-size:20px;line-height:24px}
+  .big span{font-size:80px}
+  .stats,.concepts,.traits,.kit{grid-template-columns:1fr}
+  .refs,.poses{grid-template-columns:1fr 1fr}
+  .logos{gap:8px}
+  .logos .round{border-radius:10px}
   .others a{flex-direction:column;align-items:flex-start}
   .others a>img{width:100%}
 }
