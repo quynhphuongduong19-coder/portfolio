@@ -411,36 +411,8 @@ html:has(.viewer[open]){overflow:hidden}
 .viewer-nav span{min-width:64px;text-align:center}
 .viewer-nav button{background:none}
 
-/* Contents */
+/* Reading progress */
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);transform:scaleX(var(--read,0));transform-origin:0 50%}
-.toc ol,.toc-mini ol{margin:0;padding:0;list-style:none}
-.toc ol{display:flex;flex-direction:column;border-left:1px solid var(--ink-10)}
-.toc a{display:block;margin-left:-1px;padding:3px 0 3px 14px;border-left:2px solid transparent;font-size:13px;line-height:19px;color:var(--ink-60);transition:color .2s,border-color .2s}
-.toc a:hover,.toc a[aria-current]{color:var(--ink)}
-.toc a[aria-current]{border-color:var(--accent);font-weight:500}
-.toc-mini{display:none}
-@media (min-width:1100px){
-  .side-card,.side-info,.side-actions{flex:none}
-  .side-rest{min-height:0}
-  .toc{min-height:76px;overflow-y:auto;scrollbar-width:none;padding-left:1px}
-}
-@media (min-width:1100px) and (max-height:780px){
-  .side{gap:16px}
-  .side-card{gap:20px;padding-bottom:16px}
-  .side-rest{gap:16px}
-}
-@media (max-width:1099px){
-  .toc{display:none}
-  .toc-mini{display:block;position:fixed;z-index:9;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 48px);transform:translate(-50%,80px);visibility:hidden;background:var(--ink);color:var(--bg);font-size:14px;box-shadow:0 6px 24px rgba(26,10,6,.25);transition:transform .25s,visibility .25s}
-  .toc-mini.on{transform:translate(-50%,0);visibility:visible}
-  .toc-mini summary{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 16px;font-weight:500;cursor:pointer;list-style:none}
-  .toc-mini summary::-webkit-details-marker{display:none}
-  .toc-mini summary::after{content:"";width:6px;height:6px;margin-top:4px;border:solid;border-width:1.5px 0 0 1.5px;transform:rotate(45deg);transition:transform .2s}
-  .toc-mini[open] summary::after{margin-top:-4px;transform:rotate(225deg)}
-  .toc-mini ol{display:flex;flex-direction:column;position:absolute;left:50%;bottom:calc(100% + 8px);width:max-content;min-width:240px;max-height:60vh;padding:8px 0;overflow:auto;background:var(--ink);transform:translateX(-50%);box-shadow:0 6px 24px rgba(26,10,6,.25)}
-  .toc-mini a{display:block;padding:9px 16px;opacity:.7}
-  .toc-mini a[aria-current]{opacity:1;font-weight:500}
-}
 
 /* Copy email */
 .contact li{position:relative}
@@ -473,7 +445,7 @@ img[src*="cover-mobigames"]{view-transition-name:cover-mobigames}
   @page{size:A4;margin:13mm 16mm}
   :root{--bg:#fff;--sec:20px;--h2:24px}
   body{font-size:13px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .menu,.skip,.side-actions,.toc,.toc-mini,.toast,.hero,#about,.contact,.wave,footer,.src{display:none!important}
+  .menu,.skip,.side-actions,.toast,.hero,#about,.contact,.wave,footer,.src{display:none!important}
   .side{position:static;width:auto;display:block;padding:0;background:none;border:0;overflow:visible}
   .side>*{max-width:none}
   .side-card{flex-direction:row;align-items:center;gap:24px;border:0;padding:0}
